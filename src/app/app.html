@@ -1,9 +1,11 @@
 <app-en-tete />
 
-<main class="main-content"> <router-outlet /> </main>
+<main class="main-content"> 
+  <router-outlet /> 
+</main>
 
 @defer (on viewport) {
   <app-pied-page />
 } @placeholder {
-  <div class="footer"></div>
+  <div class="footer" style="min-height: 20px;"></div>
 }

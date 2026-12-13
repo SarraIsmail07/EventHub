@@ -1,46 +1,65 @@
 <section class="hero">
   <div class="container hero-content">
     <h1>Découvrez les événements des clubs étudiants</h1>
-    <p>
-      Ateliers, conférences, compétitions et sorties :
-      explorez les activités de votre campus.
-    </p>
-
-    <a href="#evenements" class="btn-primary">
-      Explorer les événements
-    </a>
+    <p>Ateliers, conférences, compétitions et sorties : explorez les activités de votre campus.</p>
+    <a href="#evenements" class="btn-primary"> Explorer les événements </a>
   </div>
 </section>
 
 <section class="evenements-section container" id="evenements">
-
   <div class="section-heading">
     <div>
       <h2>Événements des clubs</h2>
       <p>Découvrez les activités proposées sur le campus.</p>
     </div>
 
-    <div class="compteur-favoris">
-      ♡ Mes favoris : {{ nombreFavoris() }}
+    <div class="compteur-favoris">♡ Mes favoris : {{ nombreFavoris() }}</div>
+  </div>
+
+  <div class="barre-filtres">
+    <div class="champ-filtre">
+      <label for="recherche">Rechercher</label>
+      <input id="recherche" type="text" placeholder="Titre ou club..." [(ngModel)]="recherche" />
+    </div>
+
+    <div class="champ-filtre">
+      <label for="categorie">Catégorie</label>
+      <select id="categorie" [(ngModel)]="categorieSelectionnee">
+        <option value="toutes">Toutes les catégories</option>
+        <option value="atelier">Atelier</option>
+        <option value="conference">Conférence</option>
+        <option value="competition">Compétition</option>
+        <option value="sortie">Sortie</option>
+      </select>
+    </div>
+
+    <div class="champ-filtre">
+      <label for="tri">Trier par</label>
+      <select id="tri" [(ngModel)]="triSelectionne">
+        <option value="dateAsc">Date croissante</option>
+        <option value="dateDesc">Date décroissante</option>
+        <option value="places">Places disponibles</option>
+      </select>
     </div>
   </div>
 
   <div class="grille-evenements">
-    @for (evenement of serviceEvenements.evenements(); track evenement.id) {
+    @for (
+      evenement of serviceEvenements.evenements()
+        | filtreEvenements: recherche : categorieSelectionnee
+        | triEvenements: triSelectionne;
+      track evenement.id
+    ) {
       <app-carte-evenement
         [evenement]="evenement"
         [estFavori]="favoris().includes(evenement.id)"
         (ajoutFavori)="basculerFavori($event)"
       />
-
     } @empty {
-      <p class="message-vide">
-        Aucun événement disponible.
-      </p>
+      <p class="message-vide">Aucun événement disponible.</p>
     }
   </div>
 </section>
-
 
 @if (messageFavori()) {
   <div class="notification-favori" role="status">
