@@ -13,5 +13,6 @@ import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 export class CarteEvenement {
     evenement = input.required<Evenement>();
     ajoutFavori = output<number>();
+    estFavori = input<boolean>(false);
     readonly aujourdHui = new Date();
 }

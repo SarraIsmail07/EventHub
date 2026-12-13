@@ -12,7 +12,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 20,
     placesReservees: 8,
     gratuit: true,
-    image: '/evenement/atelier-angular.jpg'
+    image: '/evenement/Atelier Angular 22.png'
   },
   {
     id: 2,
@@ -25,7 +25,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 100,
     placesReservees: 65,
     gratuit: true,
-    image: '/evenement/conference-ia.jpg'
+    image: '/evenement/Conférence IA.png'
   },
   {
     id: 3,
@@ -38,7 +38,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 32,
     placesReservees: 32,
     gratuit: false,
-    image: '/evenement/tournoi-gaming.jpg'
+    image: '/evenement/Tournoi Gaming.png'
   },
   {
     id: 4,
@@ -51,7 +51,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 40,
     placesReservees: 39,
     gratuit: false,
-    image: '/evenement/sortie-culturelle.jpg'
+    image: 	'/evenement/Ruines romaines de Dougga.png'
   },
   {
     id: 5,
@@ -64,7 +64,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 25,
     placesReservees: 10,
     gratuit: true,
-    image: '/evenement/atelier-robotique.jpg'
+    image: '/evenement/Atelier Robotique.png'
   },
   {
     id: 6,
@@ -77,7 +77,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 80,
     placesReservees: 45,
     gratuit: true,
-    image: '/evenement/conference-entrepreneuriat.jpg'
+    image: 	'/evenement/Idées et croissance entrepreneuriale.png'
   },
   {
     id: 7,
@@ -90,7 +90,7 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 50,
     placesReservees: 20,
     gratuit: true,
-    image: '/evenement/tournoi-football.jpg'
+    image: '/evenement/Tournoi de football.png'
   },
   {
     id: 8,
@@ -103,6 +103,6 @@ export const EVENEMENTS_INITIAUX: Evenement[] = [
     capacite: 30,
     placesReservees: 18,
     gratuit: true,
-    image: '/evenement/atelier-web.jpg'
+    image: '/evenement/Atelier de développement web.png'
   }
 ];

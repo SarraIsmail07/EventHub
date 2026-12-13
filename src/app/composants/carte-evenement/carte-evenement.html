@@ -1,31 +1,35 @@
-<article class="carte" [class.termine]="evenement().date < aujourdHui">
+<article
+  class="carte"
+  [class.termine]="evenement().date < aujourdHui"
+>
+
   <div class="carte-image">
     @if (evenement().image) {
-      <img [src]="evenement().image" [alt]="evenement().titre" />
+      <img
+        [src]="evenement().image"
+        [alt]="evenement().titre"
+      />
     }
 
-    <app-badge-categorie [categorie]="evenement().categorie" />
+    <app-badge-categorie
+      [categorie]="evenement().categorie"
+    />
 
     <button
       type="button"
       class="favori"
-      aria-label="Ajouter aux favoris"
+      [class.actif]="estFavori()"
+      [attr.aria-label]="estFavori() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
       (click)="ajoutFavori.emit(evenement().id)"
     >
-      ♡
+      {{ estFavori() ? '♥' : '♡' }}
     </button>
   </div>
 
   <div class="carte-contenu">
     <h3>{{ evenement().titre }}</h3>
-
     <p>Club : {{ evenement().club }}</p>
-
-    <p>
-      Date :
-      {{ evenement().date | date: 'dd/MM/yyyy HH:mm' }}
-    </p>
-
+    <p>Date : {{ evenement().date | date:'dd/MM/yyyy HH:mm' }}</p>
     <p>Lieu : {{ evenement().lieu }}</p>
 
     <p>
@@ -39,7 +43,9 @@
     <div class="carte-bas">
       @if (evenement().date < aujourdHui) {
         <span class="etat termine-label">Terminé</span>
-      } @else if (evenement().capacite - evenement().placesReservees === 0) {
+      } @else if (
+        evenement().capacite - evenement().placesReservees === 0
+      ) {
         <span class="etat complet">Complet</span>
       } @else {
         <span class="etat disponible">
@@ -48,7 +54,12 @@
         </span>
       }
 
-      <a [routerLink]="['/evenements', evenement().id]" class="btn-details"> Voir les détails </a>
+      <a
+        [routerLink]="['/evenements', evenement().id]"
+        class="btn-details"
+      >
+        Voir les détails
+      </a>
     </div>
   </div>
 </article>

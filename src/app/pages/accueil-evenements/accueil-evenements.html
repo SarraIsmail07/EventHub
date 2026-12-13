@@ -1,1 +1,49 @@
-<p>accueil-evenements works!</p>
+<section class="hero">
+  <div class="container hero-content">
+    <h1>Découvrez les événements des clubs étudiants</h1>
+    <p>
+      Ateliers, conférences, compétitions et sorties :
+      explorez les activités de votre campus.
+    </p>
+
+    <a href="#evenements" class="btn-primary">
+      Explorer les événements
+    </a>
+  </div>
+</section>
+
+<section class="evenements-section container" id="evenements">
+
+  <div class="section-heading">
+    <div>
+      <h2>Événements des clubs</h2>
+      <p>Découvrez les activités proposées sur le campus.</p>
+    </div>
+
+    <div class="compteur-favoris">
+      ♡ Mes favoris : {{ nombreFavoris() }}
+    </div>
+  </div>
+
+  <div class="grille-evenements">
+    @for (evenement of serviceEvenements.evenements(); track evenement.id) {
+      <app-carte-evenement
+        [evenement]="evenement"
+        [estFavori]="favoris().includes(evenement.id)"
+        (ajoutFavori)="basculerFavori($event)"
+      />
+
+    } @empty {
+      <p class="message-vide">
+        Aucun événement disponible.
+      </p>
+    }
+  </div>
+</section>
+
+
+@if (messageFavori()) {
+  <div class="notification-favori" role="status">
+    {{ messageFavori() }}
+  </div>
+}
