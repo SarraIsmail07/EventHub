@@ -1,0 +1,230 @@
+.detail-section {
+  width: 94%;
+  max-width: 1200px;
+  margin: 40px auto 70px;
+}
+
+.lien-retour {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: #6d42c2;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.lien-retour:hover {
+  text-decoration: underline;
+}
+
+/* Carte principale */
+.detail-carte {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  border: 1px solid #ebe6f5;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(50, 30, 90, 0.08);
+}
+
+.detail-image {
+  min-height: 450px;
+  background: #f3eefb;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-contenu {
+  padding: 35px;
+}
+
+.detail-contenu h1 {
+  font-size: 30px;
+  line-height: 1.25;
+  color: #231936;
+  margin: 18px 0 8px;
+}
+
+.detail-club {
+  color: #7757ae;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.detail-infos {
+  background: #f8f5fd;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 25px;
+}
+
+.detail-infos p {
+  margin: 9px 0;
+  color: #4c435e;
+}
+
+.detail-contenu h2 {
+  font-size: 19px;
+  color: #302144;
+  margin: 20px 0 12px;
+}
+
+.detail-description {
+  color: #60576d;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+/* Disponibilité */
+.detail-places {
+  margin-top: 28px;
+}
+
+.places-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.places-entete h2 {
+  margin: 0;
+}
+
+.places-entete span {
+  font-size: 13px;
+  color: #71657e;
+}
+
+.barre-progression {
+  width: 100%;
+  height: 12px;
+  background: #eee8f5;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-top: 15px;
+}
+
+.barre-remplissage {
+  height: 100%;
+  background: linear-gradient(90deg, #8052d4, #ab80ed);
+  border-radius: 20px;
+  transition: width 0.3s ease;
+}
+
+.places-message {
+  font-size: 14px;
+  font-weight: 600;
+  color: #6940b7;
+  margin-top: 12px;
+}
+
+/* Boutons et messages */
+.bouton-reserver {
+  display: inline-block;
+  margin-top: 24px;
+  padding: 13px 28px;
+  border-radius: 10px;
+  background: #7544cc;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.bouton-reserver:hover {
+  background: #5930a4;
+}
+
+.bouton-reserver:focus-visible,
+.lien-retour:focus-visible {
+  outline: 3px solid #ab80ed;
+  outline-offset: 3px;
+}
+
+.message-inscrit,
+.message-indisponible {
+  margin-top: 24px;
+  padding: 14px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.message-inscrit {
+  background: #eaf8ee;
+  color: #237443;
+}
+
+.message-indisponible {
+  background: #fff0ed;
+  color: #a43c32;
+}
+
+/* Événement introuvable */
+.evenement-introuvable {
+  text-align: center;
+  padding: 75px 20px;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid #ebe6f5;
+}
+
+.evenement-introuvable h1 {
+  color: #302144;
+}
+
+.evenement-introuvable p {
+  color: #71657e;
+  margin: 15px 0 25px;
+}
+
+.evenement-introuvable a {
+  color: #7544cc;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .detail-carte {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-image {
+    min-height: 0;
+    height: 300px;
+  }
+
+  .detail-contenu {
+    padding: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-section {
+    width: 94%;
+    margin-top: 24px;
+  }
+
+  .detail-image {
+    height: 220px;
+  }
+
+  .detail-contenu {
+    padding: 20px;
+  }
+
+  .detail-contenu h1 {
+    font-size: 24px;
+  }
+
+  .bouton-reserver {
+    display: block;
+    text-align: center;
+  }
+}

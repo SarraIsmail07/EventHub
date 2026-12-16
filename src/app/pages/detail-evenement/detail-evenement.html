@@ -1,1 +1,109 @@
-<p>detail-evenement works!</p>
+<section class="detail-section">
+  <a routerLink="/evenements" class="lien-retour">
+    ← Retour aux événements
+  </a>
+
+  @if (evenement(); as e) {
+    <div class="detail-carte">
+      <div class="detail-image">
+        <img
+          [src]="e.image || '/evenement/default.png'"
+          [alt]="e.titre"
+        />
+      </div>
+
+      <div class="detail-contenu">
+        <app-badge-categorie
+          [categorie]="e.categorie"
+        />
+
+        <h1>{{ e.titre }}</h1>
+
+        <p class="detail-club">{{ e.club }}</p>
+
+        <div class="detail-infos">
+          <p>
+            <strong>Date :</strong>
+            {{ e.date | date:'dd/MM/yyyy à HH:mm' }}
+          </p>
+
+          <p>
+            <strong>Lieu :</strong> {{ e.lieu }}
+          </p>
+
+          <p>
+            <strong>Tarif :</strong>
+            {{ e.gratuit ? 'Gratuit' : 'Payant' }}
+          </p>
+        </div>
+
+        <h2>Description</h2>
+        <p class="detail-description">
+          {{ e.description }}
+        </p>
+
+        <div class="detail-places">
+          <div class="places-entete">
+            <h2>Disponibilité</h2>
+            <span>
+              {{ e.placesReservees }} / {{ e.capacite }}
+              places réservées
+            </span>
+          </div>
+
+          <div
+            class="barre-progression"
+            role="progressbar"
+            [attr.aria-valuenow]="pourcentageRemplissage()"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-label="Taux de remplissage"
+          >
+            <div
+              class="barre-remplissage"
+              [style.width.%]="pourcentageRemplissage()"
+            ></div>
+          </div>
+
+          <p class="places-message">
+            {{ placesRestantes() | etatPlaces }}
+          </p>
+        </div>
+
+        @if (estTermine()) {
+          <p class="message-indisponible">
+            Cet événement est terminé.
+          </p>
+        } @else if (dejaInscrit()) {
+          <p class="message-inscrit">
+            ✓ Vous êtes déjà inscrit
+          </p>
+        } @else if (placesRestantes() <= 0) {
+          <p class="message-indisponible">
+            Cet événement est complet.
+          </p>
+        } @else {
+          <a
+            class="bouton-reserver"
+            [routerLink]="['/evenements', e.id, 'reserver']"
+          >
+            Réserver une place
+          </a>
+        }
+
+      </div>
+    </div>
+
+  } @else {
+    <div class="evenement-introuvable">
+      <h1>Événement introuvable</h1>
+      <p>
+        Aucun événement ne correspond à cet identifiant.
+      </p>
+      <a routerLink="/evenements">
+        Retour à la liste des événements
+      </a>
+    </div>
+  }
+</section>
+

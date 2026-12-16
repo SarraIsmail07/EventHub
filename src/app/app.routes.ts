@@ -5,10 +5,14 @@ export const routes: Routes = [
   {
     path: '',
     redirectTo: 'evenements',
-    pathMatch: 'full'
+    pathMatch: 'full',
   },
   {
     path: 'evenements',
-    component: AccueilEvenements
-  }
+    component: AccueilEvenements,
+  },
+  {
+    path: 'evenements/:id',
+    loadComponent: () => import('./pages/detail-evenement/detail-evenement').then((m) => m.DetailEvenement),
+  },
 ];
