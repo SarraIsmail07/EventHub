@@ -15,6 +15,7 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 })
 export class DetailEvenement {
   readonly id = input.required<string>();
+
   readonly serviceEvenements = inject(Evenements);
   readonly session = inject(Session);
   readonly serviceReservations = inject(Reservations);
@@ -30,6 +31,7 @@ export class DetailEvenement {
 
   readonly pourcentageRemplissage = computed(() => {
     const e = this.evenement();
+
     return e && e.capacite > 0 ? (e.placesReservees / e.capacite) * 100 : 0;
   });
 
@@ -38,12 +40,17 @@ export class DetailEvenement {
     return e ? e.date.getTime() < Date.now() : false;
   });
 
+  reserver(id: number): void {
+    this.session.ouvrirPopup(`/evenements/${id}/reserver`);
+  }
+
   readonly dejaInscrit = computed(() => {
     const email = this.session.utilisateur()?.email;
     const e = this.evenement();
 
-    if (!email || !e) 
+    if (!email || !e) {
       return false;
+    }
 
     return this.serviceReservations.reservations().some(
       r => r.evenementId === e.id && r.email === email

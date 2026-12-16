@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { CanActivateFn } from '@angular/router';
-import { organisateurGuardGuard } from './organisateur-guard-guard';
+import { organisateurGuard} from './organisateur-guard';
 
-describe('organisateurGuardGuard', () => {
+describe('organisateurGuard', () => {
   const executeGuard: CanActivateFn = (...guardParameters) =>
-    TestBed.runInInjectionContext(() => organisateurGuardGuard(...guardParameters));
+    TestBed.runInInjectionContext(() => organisateurGuard(...guardParameters));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

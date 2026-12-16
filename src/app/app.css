@@ -4,10 +4,58 @@
   min-height: 100vh;
 }
 
-.main-content {
+main {
   flex: 1;
 }
 
 .footer-placeholder {
   min-height: 120px;
+}
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(20, 12, 40, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.popup-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  border-radius: 24px;
+}
+
+.popup-fermer {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.75);
+  color: #38234f;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.popup-fermer:hover {
+  background: white;
+}
+
+.popup-fermer:focus-visible {
+  outline: 3px solid #8052d4;
 }

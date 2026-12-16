@@ -1,10 +1,10 @@
-import { Service, signal } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { Evenement } from '../modeles/evenement';
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Evenements {
-  private evenementsSignal = signal<Evenement[]> ([...EVENEMENTS_INITIAUX]);
+  private readonly evenementsSignal = signal<Evenement[]>([...EVENEMENTS_INITIAUX]);
   readonly evenements = this.evenementsSignal.asReadonly();
 
   obtenirTous(): Evenement[] {
@@ -14,5 +14,4 @@ export class Evenements {
   obtenirParId(id: number): Evenement | undefined {
     return this.evenements().find(e => e.id === id);
   }
-
 }

@@ -1,0 +1,133 @@
+.connexion-section {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background: linear-gradient(135deg, #f5efff, #e7ddfa);
+}
+
+.connexion-section.en-popup {
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.connexion-carte {
+  width: 100%;
+  max-width: 460px;
+  box-sizing: border-box;
+  padding: 40px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(25, 10, 55, 0.2);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+}
+
+.en-popup .connexion-carte {
+  padding-top: 60px;
+}
+
+.connexion-entete {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.connexion-entete h1 {
+  margin: 0 0 10px;
+  color: #302044;
+  font-size: 25px;
+}
+
+.connexion-entete p {
+  margin: 0;
+  color: #756b83;
+  font-size: 14px;
+}
+
+.connexion-carte form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.champ label {
+  color: #38294b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.champ input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1px solid #d5c7e9;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+  color: #302044;
+  font: inherit;
+}
+
+.champ input:focus {
+  outline: 3px solid rgba(128, 82, 212, 0.16);
+  border-color: #8052d4;
+}
+
+.champ input.ng-invalid.ng-touched {
+  border-color: #d84c60;
+}
+
+.erreur,
+.erreur-connexion {
+  color: #aa2940;
+  font-size: 13px;
+}
+
+.erreur-connexion {
+  margin: 0;
+  padding: 10px;
+  background: #fff0f2;
+  border-radius: 8px;
+}
+
+.bouton-connexion {
+  width: 100%;
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #7544cc;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bouton-connexion:hover {
+  background: #5d32a9;
+}
+
+.bouton-connexion:focus-visible {
+  outline: 3px solid #b99ae8;
+}
+
+@media (max-width: 600px) {
+  .connexion-section {
+    padding: 30px 15px;
+  }
+
+  .connexion-carte {
+    padding: 28px 20px;
+  }
+
+  .en-popup .connexion-carte {
+    padding-top: 60px;
+  }
+}

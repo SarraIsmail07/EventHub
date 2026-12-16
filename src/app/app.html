@@ -1,11 +1,37 @@
 <app-en-tete />
 
-<main class="main-content"> 
-  <router-outlet /> 
+<main>
+  <router-outlet />
 </main>
 
 @defer (on viewport) {
   <app-pied-page />
 } @placeholder {
-  <div class="footer" style="min-height: 20px;"></div>
+  <div class="footer-placeholder"></div>
+}
+
+@if (session.popupOuverte()) {
+  <div
+    class="popup-overlay"
+    (click)="session.fermerPopup()"
+  >
+    <div
+      class="popup-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Connexion à EventHub"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="popup-fermer"
+        aria-label="Fermer la connexion"
+        (click)="session.fermerPopup()"
+      >
+        ×
+      </button>
+
+      <app-connexion [modePopup]="true" />
+    </div>
+  </div>
 }

@@ -6,10 +6,7 @@
   @if (evenement(); as e) {
     <div class="detail-carte">
       <div class="detail-image">
-        <img
-          [src]="e.image || '/evenement/default.png'"
-          [alt]="e.titre"
-        />
+        <img [src]="e.image" [alt]="e.titre" />
       </div>
 
       <div class="detail-contenu">
@@ -38,13 +35,16 @@
         </div>
 
         <h2>Description</h2>
+
         <p class="detail-description">
           {{ e.description }}
         </p>
 
         <div class="detail-places">
+
           <div class="places-entete">
             <h2>Disponibilité</h2>
+
             <span>
               {{ e.placesReservees }} / {{ e.capacite }}
               places réservées
@@ -82,28 +82,35 @@
           <p class="message-indisponible">
             Cet événement est complet.
           </p>
-        } @else {
+        } @else if (session.estConnecte()) {
           <a
             class="bouton-reserver"
             [routerLink]="['/evenements', e.id, 'reserver']"
           >
             Réserver une place
           </a>
+        } @else {
+          <button
+            type="button"
+            class="bouton-reserver"
+            (click)="reserver(e.id)"
+          >
+            Réserver une place
+          </button>
         }
-
       </div>
     </div>
-
   } @else {
     <div class="evenement-introuvable">
       <h1>Événement introuvable</h1>
+
       <p>
         Aucun événement ne correspond à cet identifiant.
       </p>
+
       <a routerLink="/evenements">
         Retour à la liste des événements
       </a>
     </div>
   }
 </section>
-

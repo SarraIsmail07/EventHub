@@ -86,16 +86,18 @@
     padding: 15px 0;
     gap: 15px;
   }
+
   .navigation {
     flex-wrap: wrap;
     justify-content: center;
   }
+
   .header-actions {
     flex-wrap: wrap;
     justify-content: center;
   }
+
   .logo-image {
     width: 150px;
   }
 }
-

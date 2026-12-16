@@ -1,14 +1,16 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { EnTete } from './composants/en-tete/en-tete';
 import { PiedPage } from './composants/pied-page/pied-page';
+import { Connexion } from './pages/connexion/connexion';
+import { Session } from './services/session';
 
 @Component({
-  imports: [RouterOutlet, EnTete, PiedPage],
   selector: 'app-root',
-  styleUrl: './app.css',
+  imports: [RouterOutlet, EnTete, PiedPage, Connexion],
   templateUrl: './app.html',
+  styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('eventhub');
+  readonly session = inject(Session);
 }

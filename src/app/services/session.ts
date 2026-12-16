@@ -1,18 +1,28 @@
-import { Service, signal, computed } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { Utilisateur } from '../modeles/utilisateur';
 
-@Service()
+@Injectable({ providedIn: 'root' })
 export class Session {
-  private utilisateurSignal = signal< Utilisateur | null > (null);
+  private readonly utilisateurSignal = signal<Utilisateur | null>(null);
   readonly utilisateur = this.utilisateurSignal.asReadonly();
-  readonly estConnecte = computed(() => this.utilisateur() !== null);
 
-  readonly estOrganisateur = computed(() => this.utilisateur()?.role === 'organisateur');
+  readonly estConnecte = computed(() =>
+    this.utilisateur() !== null
+  );
+
+  readonly estOrganisateur = computed(() =>
+    this.utilisateur()?.role === 'organisateur'
+  );
+
+  private readonly popupSignal = signal(false);
+  readonly popupOuverte = this.popupSignal.asReadonly();
+
+  private retourConnexion: string | null = null;
 
   connecter(email: string, motDePasse: string): boolean {
     if (email === 'etudiant@iset.tn' && motDePasse === 'etudiant123') {
       this.utilisateurSignal.set({
-        email: email,
+        email,
         nom: 'Étudiant',
         role: 'etudiant'
       });
@@ -21,7 +31,7 @@ export class Session {
 
     if (email === 'club@iset.tn' && motDePasse === 'club123') {
       this.utilisateurSignal.set({
-        email: email,
+        email,
         nom: 'Organisateur',
         role: 'organisateur'
       });
@@ -31,7 +41,23 @@ export class Session {
     return false;
   }
 
-  deconnecter(): void { 
+  deconnecter(): void {
     this.utilisateurSignal.set(null);
+  }
+
+  ouvrirPopup(retour: string | null = null): void {
+    this.retourConnexion = retour;
+    this.popupSignal.set(true);
+  }
+
+  fermerPopup(): void {
+    this.popupSignal.set(false);
+    this.retourConnexion = null;
+  }
+
+  terminerPopup(): string | null {
+    const retour = this.retourConnexion;
+    this.fermerPopup();
+    return retour;
   }
 }
