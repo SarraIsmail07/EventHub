@@ -1,38 +1,22 @@
 <header class="header">
   <div class="container header-content">
-
     <a routerLink="/evenements" class="logo">
-      <img
-        src="/Logo-EventHub.png"
-        alt="EventHub"
-        class="logo-image"
-      />
+      <img src="/Logo-EventHub.png" alt="EventHub" class="logo-image" />
     </a>
 
     <nav class="navigation">
-      <a
-        routerLink="/evenements"
-        routerLinkActive="active"
-      >
+      <a routerLink="/evenements" fragment="evenements" routerLinkActive="active">
         Événements
       </a>
 
       @if (session.estConnecte()) {
-        <a
-          routerLink="/mes-reservations"
-          routerLinkActive="active"
-        >
+        <a routerLink="/mes-reservations" routerLinkActive="active">
           Mes réservations ({{ nombreReservations() }})
         </a>
       }
 
       @if (session.estOrganisateur()) {
-        <a
-          routerLink="/organisateur/nouveau"
-          routerLinkActive="active"
-        >
-          Nouvel événement
-        </a>
+        <a routerLink="/organisateur/nouveau" routerLinkActive="active"> Nouvel événement </a>
       }
     </nav>
 
@@ -42,23 +26,10 @@
           {{ session.utilisateur()?.nom }}
         </span>
 
-        <button
-          type="button"
-          class="connexion"
-          (click)="session.deconnecter()"
-        >
-          Déconnexion
-        </button>
+        <button type="button" class="connexion" (click)="session.deconnecter()">Déconnexion</button>
       } @else {
-        <button
-          type="button"
-          class="connexion"
-          (click)="session.ouvrirPopup()"
-        >
-          Connexion
-        </button>
+        <button type="button" class="connexion" (click)="session.ouvrirPopup()">Connexion</button>
       }
     </div>
-
   </div>
 </header>

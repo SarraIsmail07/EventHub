@@ -111,12 +111,10 @@ app-badge-categorie {
   position: absolute;
   top: 10px;
   right: 10px;
-
   width: 34px;
   height: 34px;
   border: none;
   border-radius: 50%;
-
   background: rgba(0, 0, 0, 0.45);
   color: white;
   font-size: 24px;
@@ -156,3 +154,28 @@ app-badge-categorie {
   padding-top: 15px;
 }
 
+/* Titre et badge inscription */
+.carte-titre {
+  display: flow-root;
+  margin-bottom: 10px;
+}
+
+.carte-titre h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.badge-inscrit {
+  float: right;
+  margin-left: 10px;
+  margin-bottom: 5px;
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}

@@ -5,6 +5,8 @@ import { FormsModule } from '@angular/forms';
 import { Categorie } from '../../modeles/evenement';
 import { TypeTri, TriEvenementsPipe } from '../../pipes/tri-evenements-pipe';
 import { FiltreEvenementsPipe } from '../../pipes/filtre-evenements-pipe';
+import { Reservations } from '../../services/reservations';
+import { Session } from '../../services/session';
 
 @Component({
   imports: [CarteEvenement, FormsModule, FiltreEvenementsPipe, TriEvenementsPipe],
@@ -12,8 +14,11 @@ import { FiltreEvenementsPipe } from '../../pipes/filtre-evenements-pipe';
   templateUrl: './accueil-evenements.html',
   styleUrl: './accueil-evenements.css'
 })
+
 export class AccueilEvenements {
   readonly serviceEvenements = inject(Evenements);
+  private readonly reservationsService = inject(Reservations);
+  private readonly session = inject(Session);
   readonly favoris = signal<number[]>([]);
   readonly nombreFavoris = computed(() => this.favoris().length  );
   readonly messageFavori = signal('');
@@ -33,4 +38,15 @@ export class AccueilEvenements {
   categorieSelectionnee: Categorie | 'toutes' = 'toutes';
   triSelectionne: TypeTri = 'dateAsc';
 
+  readonly evenementsInscrits = computed(() => {
+    const email = this.session.utilisateur()?.email;
+
+    if (!email) {
+      return [];
+    }
+
+    return this.reservationsService.reservations()
+      .filter(r => r.email === email)
+      .map(r => r.evenementId);
+  });
 }

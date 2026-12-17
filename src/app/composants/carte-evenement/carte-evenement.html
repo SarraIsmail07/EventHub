@@ -18,7 +18,14 @@
   </div>
 
   <div class="carte-contenu">
-    <h3>{{ evenement().titre }}</h3>
+    <div class="carte-titre">
+      @if (estInscrit()) {
+        <span class="badge-inscrit">✓ Inscrit</span>
+      }
+
+      <h3>{{ evenement().titre }}</h3>
+    </div>
+    
     <p>Club : {{ evenement().club }}</p>
     <p>Date : {{ evenement().date | date: 'dd/MM/yyyy HH:mm' }}</p>
     <p>Lieu : {{ evenement().lieu }}</p>

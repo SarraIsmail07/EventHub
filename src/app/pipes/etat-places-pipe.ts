@@ -4,6 +4,7 @@ import { Pipe, PipeTransform } from '@angular/core';
   name: 'etatPlaces',
   pure: true
 })
+
 export class EtatPlacesPipe implements PipeTransform {
   transform(places: number, seuil: number = 5): string {
     if (places <= 0) {

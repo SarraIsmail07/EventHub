@@ -11,9 +11,11 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
   styleUrl: './carte-evenement.css',
   templateUrl: './carte-evenement.html',
 })
+
 export class CarteEvenement {
-    evenement = input.required<Evenement>();
-    ajoutFavori = output<number>();
-    estFavori = input<boolean>(false);
-    readonly aujourdHui = new Date();
+  readonly evenement = input.required<Evenement>();
+  readonly estFavori = input<boolean>(false);
+  readonly estInscrit = input<boolean>(false);
+  readonly ajoutFavori = output<number>();
+  readonly aujourdHui = new Date();
 }

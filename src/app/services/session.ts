@@ -1,10 +1,12 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, signal, inject } from '@angular/core';
 import { Utilisateur } from '../modeles/utilisateur';
+import { Router } from '@angular/router';
 
 @Injectable({ providedIn: 'root' })
 export class Session {
   private readonly utilisateurSignal = signal<Utilisateur | null>(null);
   readonly utilisateur = this.utilisateurSignal.asReadonly();
+  private readonly router = inject(Router);
 
   readonly estConnecte = computed(() =>
     this.utilisateur() !== null
@@ -41,9 +43,10 @@ export class Session {
     return false;
   }
 
-  deconnecter(): void {
-    this.utilisateurSignal.set(null);
-  }
+deconnecter(): void {
+  this.utilisateurSignal.set(null);
+  this.router.navigate(['/evenements']);
+}
 
   ouvrirPopup(retour: string | null = null): void {
     this.retourConnexion = retour;

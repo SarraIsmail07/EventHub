@@ -6,8 +6,11 @@
     </div>
 
     <div class="footer-links">
-      <a routerLink="/evenements">Événements</a>
-      <a routerLink="/mes-reservations">Mes réservations</a>
+      <a routerLink="/evenements"> Événements </a>
+
+      @if (session.estConnecte()) {
+        <a routerLink="/mes-reservations"> Mes réservations </a>
+      }
     </div>
   </div>
 

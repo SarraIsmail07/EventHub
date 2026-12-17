@@ -14,7 +14,6 @@ export class Reservations {
     nbPlaces: number,
     telephone: string
   ): boolean {
-
     const dejaInscrit = this.reservations().some(
       r => r.evenementId === evenementId && r.email === email
     );
@@ -23,8 +22,14 @@ export class Reservations {
       return false;
     }
 
+    const evenement = this.evenementsService.obtenirParId(evenementId);
+
+    if (!evenement || evenement.date.getTime() < Date.now()) {
+      return false;
+    }
+
     const reussi = this.evenementsService.reserverPlaces(
-      evenementId,
+      evenementId, 
       nbPlaces
     );
 
@@ -45,6 +50,31 @@ export class Reservations {
       ...liste,
       nouvelleReservation
     ]);
+
+    return true;
+  }
+
+  annuler(id: number, email: string): boolean {
+    const reservation = this.reservations().find(
+      r => r.id === id && r.email === email
+    );
+
+    if (!reservation) {
+      return false;
+    }
+
+    const reussi = this.evenementsService.libererPlaces(
+      reservation.evenementId,
+      reservation.nbPlaces
+    );
+
+    if (!reussi) {
+      return false;
+    }
+
+    this.reservationsSignal.update(liste =>
+      liste.filter(r => r.id !== id)
+    );
 
     return true;
   }

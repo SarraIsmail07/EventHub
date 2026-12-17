@@ -13,9 +13,9 @@ import { placesDisponibles } from '../../validateurs/places-disponibles';
   templateUrl: './reserver-evenement.html',
   styleUrl: './reserver-evenement.css'
 })
+
 export class ReserverEvenement {
   private readonly fb = inject(FormBuilder);
-  
   private readonly route = inject(ActivatedRoute);
   private readonly evenementsService = inject(Evenements);
   private readonly reservationsService = inject(Reservations);

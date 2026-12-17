@@ -9,6 +9,7 @@ import { Reservations } from '../../services/reservations';
   templateUrl: './en-tete.html',
   styleUrl: './en-tete.css'
 })
+
 export class EnTete {
   readonly session = inject(Session);
   private readonly reservationsService = inject(Reservations);
@@ -16,9 +17,6 @@ export class EnTete {
   readonly nombreReservations = computed(() => {
     const email = this.session.utilisateur()?.email;
 
-    return email
-      ? this.reservationsService.reservations()
-          .filter(r => r.email === email).length
-      : 0;
+    return email ? this.reservationsService.reservations() .filter(r => r.email === email).length : 0;
   });
 }

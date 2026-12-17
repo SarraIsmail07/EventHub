@@ -53,6 +53,7 @@
       <app-carte-evenement
         [evenement]="evenement"
         [estFavori]="favoris().includes(evenement.id)"
+        [estInscrit]="evenementsInscrits().includes(evenement.id)"
         (ajoutFavori)="basculerFavori($event)"
       />
     } @empty {

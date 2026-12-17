@@ -7,6 +7,7 @@ export type TypeTri = 'dateAsc' | 'dateDesc' | 'places';
   name: 'triEvenements',
   pure: true
 })
+
 export class TriEvenementsPipe implements PipeTransform {
   transform(
     evenements: Evenement[],

@@ -1,4 +1,61 @@
-<section style="max-width: 900px; margin: 60px auto; padding: 24px;">
-  <h1>Réservation</h1>
-  <p>Le formulaire de réservation sera réalisé dans EF-07.</p>
+<section class="mes-reservations-section">
+  <div class="page-entete">
+    <div>
+      <h1>Mes réservations</h1>
+      <p>Consultez et gérez vos inscriptions aux événements.</p>
+    </div>
+
+    <a routerLink="/evenements" class="lien-evenements"> Voir les événements </a>
+  </div>
+
+  @if (message()) {
+    <p class="message-action" role="status">
+      {{ message() }}
+    </p>
+  }
+
+  @for (reservation of mesReservations(); track reservation.id) {
+    <article class="reservation-carte">
+      <div class="reservation-image">
+        @if (imageEvenement(reservation.evenementId); as image) {
+          <img [src]="image" [alt]="titreEvenement(reservation.evenementId)" />
+        }
+      </div>
+
+      <div class="reservation-details">
+        <h2>{{ titreEvenement(reservation.evenementId) }}</h2>
+
+        <p>
+          <strong>Date de l'événement :</strong>
+          {{ dateEvenement(reservation.evenementId) | date: 'dd/MM/yyyy à HH:mm' }}
+        </p>
+
+        <p>
+          <strong>Places réservées :</strong>
+          {{ reservation.nbPlaces }}
+        </p>
+
+        <p>
+          <strong>Date de réservation :</strong>
+          {{ reservation.dateReservation | date: 'dd/MM/yyyy à HH:mm' }}
+        </p>
+      </div>
+
+      <div class="reservation-actions">
+        <a [routerLink]="['/evenements', reservation.evenementId]" class="bouton-detail">
+          Voir l'événement
+        </a>
+
+        <button type="button" class="bouton-annuler" (click)="annulerReservation(reservation.id)">
+          Annuler
+        </button>
+      </div>
+    </article>
+  } @empty {
+    <div class="etat-vide">
+      <h2>Aucune réservation pour le moment</h2>
+      <p>Vous n'avez pas encore réservé de place pour un événement.</p>
+      <a routerLink="/evenements" class="bouton-decouvrir"> Découvrir les événements </a>
+    </div>
+  }
 </section>
