@@ -14,4 +14,26 @@ export class Evenements {
   obtenirParId(id: number): Evenement | undefined {
     return this.evenements().find(e => e.id === id);
   }
+
+  reserverPlaces(id: number, nbPlaces: number): boolean {
+    const evenement = this.obtenirParId(id);
+
+    if (!evenement || !Number.isInteger(nbPlaces) || nbPlaces <= 0) {
+      return false;
+    }
+
+    const placesRestantes = evenement.capacite - evenement.placesReservees;
+
+    if (nbPlaces > placesRestantes) {
+      return false;
+    }
+
+    this.evenementsSignal.update(liste =>
+      liste.map(e =>
+        e.id === id ? { ...e, placesReservees: e.placesReservees + nbPlaces } : e
+      )
+    );
+
+    return true;
+  }
 }

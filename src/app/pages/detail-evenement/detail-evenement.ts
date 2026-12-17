@@ -13,9 +13,9 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
   templateUrl: './detail-evenement.html',
   styleUrl: './detail-evenement.css'
 })
+
 export class DetailEvenement {
   readonly id = input.required<string>();
-
   readonly serviceEvenements = inject(Evenements);
   readonly session = inject(Session);
   readonly serviceReservations = inject(Reservations);
