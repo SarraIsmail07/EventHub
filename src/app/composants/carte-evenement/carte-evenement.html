@@ -12,6 +12,7 @@
       [class.actif]="estFavori()"
       [attr.aria-label]="estFavori() ? 'Retirer des favoris' : 'Ajouter aux favoris'"
       (click)="ajoutFavori.emit(evenement().id)"
+      [disabled]="evenement().date.getTime() < maintenant && !estFavori()"
     >
       {{ estFavori() ? '♥' : '♡' }}
     </button>

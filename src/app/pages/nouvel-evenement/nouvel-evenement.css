@@ -1,0 +1,166 @@
+.creation-section {
+  width: 94%;
+  max-width: 850px;
+  margin: 45px auto 80px;
+}
+
+.creation-carte {
+  background: #fff;
+  padding: 40px;
+  border: 1px solid #e9e0f6;
+  border-radius: 20px;
+  box-shadow: 0 10px 35px rgba(63, 32, 110, 0.08);
+}
+
+/* En-tête */
+.creation-entete {
+  margin-bottom: 32px;
+}
+
+.creation-entete h1 {
+  color: #302044;
+  font-size: 29px;
+  margin: 0 0 12px;
+}
+
+.creation-entete p {
+  margin: 0;
+  color: #756b83;
+  line-height: 1.6;
+}
+
+/* Formulaire */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.ligne-champs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.champ {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.champ label {
+  color: #38294b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.champ input,
+.champ select,
+.champ textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1px solid #dcd2ea;
+  border-radius: 10px;
+  background: #fff;
+  color: #302044;
+  font: inherit;
+  outline: none;
+}
+
+.champ textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+.champ input:focus,
+.champ select:focus,
+.champ textarea:focus {
+  border-color: #8052d4;
+  box-shadow: 0 0 0 3px rgba(128, 82, 212, 0.13);
+}
+
+.champ input.ng-invalid.ng-touched,
+.champ textarea.ng-invalid.ng-touched {
+  border-color: #d84c60;
+}
+
+/* Erreurs */
+.erreur {
+  display: block;
+  color: #ba3349;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Checkbox */
+.champ-checkbox label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #514064;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.champ-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: #7544cc;
+}
+
+/* Bouton */
+.bouton-publier {
+  width: 100%;
+  padding: 15px;
+  background: #7544cc;
+  color: #fff;
+  border: none;
+  border-radius: 11px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.bouton-publier:hover:not(:disabled) {
+  background: #5e31b1;
+}
+
+.bouton-publier:disabled {
+  background: #c9b7e5;
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.bouton-publier:focus-visible {
+  outline: 3px solid #b99ae8;
+  outline-offset: 3px;
+}
+
+/* Responsive */
+@media (max-width: 650px) {
+  .creation-section {
+    margin: 25px auto 50px;
+  }
+
+  .creation-carte {
+    padding: 25px 20px;
+  }
+
+  .creation-entete h1 {
+    font-size: 24px;
+  }
+
+  .ligne-champs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.apercu-image {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 12px;
+}

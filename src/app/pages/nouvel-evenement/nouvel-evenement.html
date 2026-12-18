@@ -1,1 +1,127 @@
-<p>nouvel-evenement works!</p>
+<section class="creation-section">
+  <div class="creation-carte">
+    <div class="creation-entete">
+      <h1>Créer un événement</h1>
+      <p>Complétez les informations pour publier un nouvel événement sur EventHub.</p>
+    </div>
+
+    <form [formGroup]="formulaire" (ngSubmit)="publier()" novalidate>
+      <div class="champ">
+        <label for="image">Image de l'événement</label>
+
+        <input id="image" type="file" accept="image/*" (change)="choisirImage($event)" />
+
+        @if (erreurImage()) {
+          <small class="erreur">
+            {{ erreurImage() }}
+          </small>
+        }
+
+        @if (image()) {
+          <img class="apercu-image" [src]="image()" alt="Aperçu de l'événement" />
+        }
+      </div>
+
+      <div class="champ">
+        <label for="titre">Titre de l'événement</label>
+        <input
+          id="titre"
+          type="text"
+          formControlName="titre"
+          placeholder="Ex. Atelier Angular"
+          maxlength="60"
+        />
+
+        @if (formulaire.controls.titre.touched && formulaire.controls.titre.invalid) {
+          <small class="erreur"> Le titre doit contenir entre 5 et 60 caractères. </small>
+        }
+      </div>
+
+      <div class="champ">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          formControlName="description"
+          rows="5"
+          placeholder="Décrivez votre événement..."
+        ></textarea>
+
+        @if (formulaire.controls.description.touched && formulaire.controls.description.invalid) {
+          <small class="erreur"> La description doit contenir au moins 20 caractères. </small>
+        }
+      </div>
+
+      <div class="ligne-champs">
+        <div class="champ">
+          <label for="categorie">Catégorie</label>
+          <select id="categorie" formControlName="categorie">
+            <option value="atelier">Atelier</option>
+            <option value="conference">Conférence</option>
+            <option value="competition">Compétition</option>
+            <option value="sortie">Sortie</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label for="club">Club organisateur</label>
+          <input id="club" type="text" formControlName="club" placeholder="Nom du club" />
+
+          @if (formulaire.controls.club.touched && formulaire.controls.club.invalid) {
+            <small class="erreur"> Le club est obligatoire. </small>
+          }
+        </div>
+      </div>
+
+      <div class="ligne-champs">
+        <div class="champ">
+          <label for="date">Date et heure</label>
+          <input id="date" type="datetime-local" formControlName="date" />
+
+          @if (formulaire.controls.date.touched && formulaire.controls.date.hasError('required')) {
+            <small class="erreur"> La date est obligatoire. </small>
+          } @else if (
+            formulaire.controls.date.touched && formulaire.controls.date.hasError('dateFuture')
+          ) {
+            <small class="erreur"> Choisissez une date future. </small>
+          }
+        </div>
+
+        <div class="champ">
+          <label for="lieu">Lieu</label>
+          <input
+            id="lieu"
+            type="text"
+            formControlName="lieu"
+            placeholder="Ex. Salle informatique"
+          />
+
+          @if (formulaire.controls.lieu.touched && formulaire.controls.lieu.invalid) {
+            <small class="erreur"> Le lieu est obligatoire. </small>
+          }
+        </div>
+      </div>
+
+      <div class="champ">
+        <label for="capacite">Capacité</label>
+        <input id="capacite" type="number" formControlName="capacite" min="5" step="1" />
+
+        @if (formulaire.controls.capacite.touched && formulaire.controls.capacite.invalid) {
+          <small class="erreur">
+            La capacité doit être un nombre entier supérieur ou égal à 5.
+          </small>
+        }
+      </div>
+
+      <div class="champ-checkbox">
+        <label>
+          <input type="checkbox" formControlName="gratuit" />
+          Événement gratuit
+        </label>
+      </div>
+
+      <button type="submit" class="bouton-publier" [disabled]="formulaire.invalid || chargementImage()">
+        Publier l'événement
+      </button>
+    </form>
+  </div>
+</section>

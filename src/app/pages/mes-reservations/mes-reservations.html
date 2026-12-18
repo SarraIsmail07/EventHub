@@ -5,7 +5,7 @@
       <p>Consultez et gérez vos inscriptions aux événements.</p>
     </div>
 
-    <a routerLink="/evenements" class="lien-evenements"> Voir les événements </a>
+    <a routerLink="/evenements" fragment="evenements" class="lien-evenements"> Voir les événements </a>
   </div>
 
   @if (message()) {
@@ -55,7 +55,7 @@
     <div class="etat-vide">
       <h2>Aucune réservation pour le moment</h2>
       <p>Vous n'avez pas encore réservé de place pour un événement.</p>
-      <a routerLink="/evenements" class="bouton-decouvrir"> Découvrir les événements </a>
+      <a routerLink="/evenements" fragment="evenements" class="bouton-decouvrir"> Découvrir les événements </a>
     </div>
   }
 </section>

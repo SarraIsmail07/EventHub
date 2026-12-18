@@ -18,4 +18,5 @@ export class CarteEvenement {
   readonly estInscrit = input<boolean>(false);
   readonly ajoutFavori = output<number>();
   readonly aujourdHui = new Date();
+  readonly maintenant = Date.now();
 }

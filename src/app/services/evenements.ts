@@ -57,4 +57,15 @@ export class Evenements {
 
     return true;
   }
+
+  ajouter(nouvelEvenement: Omit<Evenement, 'id'>): number {
+    const nouvelId = Math.max( 0, ...this.evenements().map(e => e.id) ) + 1;
+
+    this.evenementsSignal.update(liste => [
+      ...liste,
+      { ...nouvelEvenement, id: nouvelId }
+    ]);
+
+    return nouvelId;
+  }
 }

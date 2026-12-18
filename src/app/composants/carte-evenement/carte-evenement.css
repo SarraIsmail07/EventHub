@@ -121,6 +121,11 @@ app-badge-categorie {
   cursor: pointer;
 }
 
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
 /* Coeur favori */
 .favori.actif {
   background-color: #e11d48;
