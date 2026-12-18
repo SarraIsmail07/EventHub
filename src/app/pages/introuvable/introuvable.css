@@ -1,0 +1,55 @@
+.introuvable {
+  min-height: 65vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.introuvable-contenu {
+  max-width: 520px;
+}
+
+.code-erreur {
+  display: block;
+  font-size: clamp(90px, 15vw, 150px);
+  font-weight: 800;
+  line-height: 1;
+  color: #7544cc;
+  letter-spacing: -5px;
+  margin-bottom: 18px;
+}
+
+.introuvable h1 {
+  color: #302044;
+  font-size: 30px;
+  margin-bottom: 16px;
+}
+
+.introuvable p {
+  color: #756b83;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.bouton-retour {
+  display: inline-block;
+  background: #7544cc;
+  color: white;
+  padding: 14px 26px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.bouton-retour:hover {
+  background: #5e31b1;
+}
+
+@media (max-width: 600px) {
+  .introuvable h1 {
+    font-size: 25px;
+  }
+}
