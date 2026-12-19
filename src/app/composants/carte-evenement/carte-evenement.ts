@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, computed } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { Evenement } from '../../modeles/evenement';
@@ -17,6 +17,8 @@ export class CarteEvenement {
   readonly estFavori = input<boolean>(false);
   readonly estInscrit = input<boolean>(false);
   readonly ajoutFavori = output<number>();
-  readonly aujourdHui = new Date();
   readonly maintenant = Date.now();
+  readonly placesRestantes = computed(
+    () => this.evenement().capacite - this.evenement().placesReservees
+  );
 }

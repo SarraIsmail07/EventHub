@@ -36,7 +36,6 @@ export const routes: Routes = [
   },
   {
     path: 'evenements/connexion',
-    canActivate : [authGuard],
     loadComponent: () => import('./pages/connexion/connexion').then((m) => m.Connexion),
   },
   {

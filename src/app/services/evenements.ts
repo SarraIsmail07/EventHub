@@ -1,14 +1,55 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, signal, effect } from '@angular/core';
 import { Evenement } from '../modeles/evenement';
 import { EVENEMENTS_INITIAUX } from '../donnees/evenements';
 
 @Injectable({ providedIn: 'root' })
 export class Evenements {
-  private readonly evenementsSignal = signal<Evenement[]>([...EVENEMENTS_INITIAUX]);
+  private readonly cleStockage = 'eventhub_evenements';
+  private readonly evenementsSignal = signal<Evenement[]>(this.chargerEvenements());
   readonly evenements = this.evenementsSignal.asReadonly();
 
-  obtenirTous(): Evenement[] {
-    return this.evenements();
+  constructor() {
+    effect(() => {
+      const liste = this.evenements();
+
+      if (typeof localStorage === 'undefined') {
+        return;
+      }
+
+      try {
+        localStorage.setItem( 
+          this.cleStockage, 
+          JSON.stringify(liste) 
+        );
+      } catch (erreur) {
+        console.warn('Impossible de sauvegarder les événements :', erreur);
+      }
+    });
+  }
+
+  
+  private chargerEvenements(): Evenement[] {
+    if (typeof localStorage === 'undefined') {
+      return [...EVENEMENTS_INITIAUX];
+    }
+
+    try {
+      const donnees = localStorage.getItem(this.cleStockage);
+
+      if (!donnees) {
+        return [...EVENEMENTS_INITIAUX];
+      }
+
+      const liste = JSON.parse(donnees);
+
+      if (!Array.isArray(liste)) {
+        return [...EVENEMENTS_INITIAUX];
+      }
+
+      return liste.map((e: Evenement) => ({ ...e, date: new Date(e.date)}));
+    } catch {
+      return [...EVENEMENTS_INITIAUX];
+    }
   }
 
   obtenirParId(id: number): Evenement | undefined {

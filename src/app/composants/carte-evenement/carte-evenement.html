@@ -1,4 +1,4 @@
-<article class="carte" [class.termine]="evenement().date < aujourdHui">
+<article class="carte" [class.termine]="evenement().date.getTime() < maintenant">
   <div class="carte-image">
     @if (evenement().image) {
       <img [src]="evenement().image" [alt]="evenement().titre" />
@@ -40,15 +40,15 @@
     </p>
 
     <div class="carte-bas">
-      @if (evenement().date < aujourdHui) {
+      @if (evenement().date.getTime() < maintenant) {
         <span class="etat termine-label">Terminé</span>
       } @else {
         <span
           class="etat"
-          [class.complet]="evenement().capacite - evenement().placesReservees <= 0"
-          [class.disponible]="evenement().capacite - evenement().placesReservees > 0"
+          [class.complet]="placesRestantes() <= 0"
+          [class.disponible]="placesRestantes() > 0"
         >
-          {{ evenement().capacite - evenement().placesReservees | etatPlaces }}
+          {{ placesRestantes() | etatPlaces }}
         </span>
       }
 
